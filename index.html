@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Listen to ten noisy speech recordings and compare trained GTCRN with DPDFNet2.">
+  <meta name="description" content="Listen to ten noisy speech recordings and compare trained GTCRN, DPDFNet2, and RNNoise.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
-  <title>GTCRN vs. DPDFNet2 listening comparison</title>
+  <title>GTCRN, DPDFNet2, and RNNoise listening comparison</title>
   <link rel="stylesheet" href="styles.css">
   <script defer src="player.js"></script>
 </head>
 <body>
   <main class="page">
     <header class="intro">
-      <h1>GTCRN <span>vs.</span> DPDFNet2</h1>
-      <p>Listen to the same ten recordings. Switch between the noisy input and either denoiser without losing your place.</p>
+      <h1>GTCRN, DPDFNet2 <span>and</span> RNNoise</h1>
+      <p>Listen to the same ten recordings. Switch between the noisy input and any denoiser without losing your place.</p>
     </header>
     <div class="comparison">
       <section class="recordings" aria-labelledby="recordings-title">
@@ -43,6 +43,7 @@
           <button type="button" data-version="before" aria-pressed="true">Noisy input</button>
           <button type="button" data-version="gtcrn-trained" aria-pressed="false">GTCRN</button>
           <button type="button" data-version="after" aria-pressed="false">DPDFNet2</button>
+          <button type="button" data-version="rnnoise" aria-pressed="false">RNNoise</button>
         </div>
         <audio id="audio" aria-label="Car cabin, Noisy input" src="media/01-before.wav" controls preload="metadata"></audio>
         <p class="visually-hidden" id="player-status" role="status"></p>
@@ -53,20 +54,20 @@
           <div class="table-wrap">
             <table>
               <thead><tr><th scope="col">Version</th><th scope="col">SI-SDR (dB)</th><th scope="col">PESQ-WB</th><th scope="col">STOI</th></tr></thead>
-              <tbody data-scores="01"><tr><th scope='row'>Noisy input</th><td>4.33</td><td>1.393</td><td>0.884</td></tr><tr><th scope='row'>GTCRN</th><td>8.87</td><td>1.858</td><td>0.894</td></tr><tr><th scope='row'>DPDFNet2</th><td>13.19</td><td>2.402</td><td>0.957</td></tr></tbody>
-<tbody data-scores="02" hidden><tr><th scope='row'>Noisy input</th><td>3.62</td><td>1.053</td><td>0.670</td></tr><tr><th scope='row'>GTCRN</th><td>11.42</td><td>1.422</td><td>0.738</td></tr><tr><th scope='row'>DPDFNet2</th><td>14.17</td><td>1.672</td><td>0.849</td></tr></tbody>
-<tbody data-scores="03" hidden><tr><th scope='row'>Noisy input</th><td>4.19</td><td>1.225</td><td>0.921</td></tr><tr><th scope='row'>GTCRN</th><td>11.10</td><td>1.496</td><td>0.949</td></tr><tr><th scope='row'>DPDFNet2</th><td>14.81</td><td>2.274</td><td>0.974</td></tr></tbody>
-<tbody data-scores="04" hidden><tr><th scope='row'>Noisy input</th><td>9.63</td><td>1.551</td><td>0.949</td></tr><tr><th scope='row'>GTCRN</th><td>14.12</td><td>2.111</td><td>0.954</td></tr><tr><th scope='row'>DPDFNet2</th><td>17.90</td><td>3.172</td><td>0.985</td></tr></tbody>
-<tbody data-scores="05" hidden><tr><th scope='row'>Noisy input</th><td>4.34</td><td>1.097</td><td>0.832</td></tr><tr><th scope='row'>GTCRN</th><td>11.00</td><td>1.368</td><td>0.837</td></tr><tr><th scope='row'>DPDFNet2</th><td>11.49</td><td>1.719</td><td>0.909</td></tr></tbody>
-<tbody data-scores="06" hidden><tr><th scope='row'>Noisy input</th><td>4.30</td><td>1.125</td><td>0.827</td></tr><tr><th scope='row'>GTCRN</th><td>4.51</td><td>1.412</td><td>0.889</td></tr><tr><th scope='row'>DPDFNet2</th><td>13.81</td><td>2.256</td><td>0.934</td></tr></tbody>
-<tbody data-scores="07" hidden><tr><th scope='row'>Noisy input</th><td>0.32</td><td>1.145</td><td>0.901</td></tr><tr><th scope='row'>GTCRN</th><td>13.57</td><td>1.328</td><td>0.858</td></tr><tr><th scope='row'>DPDFNet2</th><td>17.65</td><td>2.585</td><td>0.947</td></tr></tbody>
-<tbody data-scores="08" hidden><tr><th scope='row'>Noisy input</th><td>2.41</td><td>1.054</td><td>0.810</td></tr><tr><th scope='row'>GTCRN</th><td>10.99</td><td>1.615</td><td>0.854</td></tr><tr><th scope='row'>DPDFNet2</th><td>13.85</td><td>2.160</td><td>0.909</td></tr></tbody>
-<tbody data-scores="09" hidden><tr><th scope='row'>Noisy input</th><td>2.34</td><td>1.526</td><td>0.918</td></tr><tr><th scope='row'>GTCRN</th><td>10.56</td><td>2.027</td><td>0.926</td></tr><tr><th scope='row'>DPDFNet2</th><td>14.91</td><td>2.861</td><td>0.962</td></tr></tbody>
-<tbody data-scores="10" hidden><tr><th scope='row'>Noisy input</th><td>-0.25</td><td>1.731</td><td>0.862</td></tr><tr><th scope='row'>GTCRN</th><td>19.25</td><td>2.476</td><td>0.937</td></tr><tr><th scope='row'>DPDFNet2</th><td>23.68</td><td>3.180</td><td>0.963</td></tr></tbody>
+              <tbody data-scores="01"><tr><th scope='row'>Noisy input</th><td>4.33</td><td>1.393</td><td>0.884</td></tr><tr><th scope='row'>GTCRN</th><td>8.87</td><td>1.858</td><td>0.894</td></tr><tr><th scope='row'>DPDFNet2</th><td>13.19</td><td>2.402</td><td>0.957</td></tr><tr data-rnnoise-score="01"><th scope="row">RNNoise</th><td>8.95</td><td>2.023</td><td>0.934</td></tr></tbody>
+<tbody data-scores="02" hidden><tr><th scope='row'>Noisy input</th><td>3.62</td><td>1.053</td><td>0.670</td></tr><tr><th scope='row'>GTCRN</th><td>11.42</td><td>1.422</td><td>0.738</td></tr><tr><th scope='row'>DPDFNet2</th><td>14.17</td><td>1.672</td><td>0.849</td></tr><tr data-rnnoise-score="02"><th scope="row">RNNoise</th><td>9.70</td><td>1.256</td><td>0.751</td></tr></tbody>
+<tbody data-scores="03" hidden><tr><th scope='row'>Noisy input</th><td>4.19</td><td>1.225</td><td>0.921</td></tr><tr><th scope='row'>GTCRN</th><td>11.10</td><td>1.496</td><td>0.949</td></tr><tr><th scope='row'>DPDFNet2</th><td>14.81</td><td>2.274</td><td>0.974</td></tr><tr data-rnnoise-score="03"><th scope="row">RNNoise</th><td>8.44</td><td>1.542</td><td>0.932</td></tr></tbody>
+<tbody data-scores="04" hidden><tr><th scope='row'>Noisy input</th><td>9.63</td><td>1.551</td><td>0.949</td></tr><tr><th scope='row'>GTCRN</th><td>14.12</td><td>2.111</td><td>0.954</td></tr><tr><th scope='row'>DPDFNet2</th><td>17.90</td><td>3.172</td><td>0.985</td></tr><tr data-rnnoise-score="04"><th scope="row">RNNoise</th><td>12.40</td><td>2.497</td><td>0.973</td></tr></tbody>
+<tbody data-scores="05" hidden><tr><th scope='row'>Noisy input</th><td>4.34</td><td>1.097</td><td>0.832</td></tr><tr><th scope='row'>GTCRN</th><td>11.00</td><td>1.368</td><td>0.837</td></tr><tr><th scope='row'>DPDFNet2</th><td>11.49</td><td>1.719</td><td>0.909</td></tr><tr data-rnnoise-score="05"><th scope="row">RNNoise</th><td>10.33</td><td>1.292</td><td>0.838</td></tr></tbody>
+<tbody data-scores="06" hidden><tr><th scope='row'>Noisy input</th><td>4.30</td><td>1.125</td><td>0.827</td></tr><tr><th scope='row'>GTCRN</th><td>4.51</td><td>1.412</td><td>0.889</td></tr><tr><th scope='row'>DPDFNet2</th><td>13.81</td><td>2.256</td><td>0.934</td></tr><tr data-rnnoise-score="06"><th scope="row">RNNoise</th><td>8.11</td><td>1.650</td><td>0.889</td></tr></tbody>
+<tbody data-scores="07" hidden><tr><th scope='row'>Noisy input</th><td>0.32</td><td>1.145</td><td>0.901</td></tr><tr><th scope='row'>GTCRN</th><td>13.57</td><td>1.328</td><td>0.858</td></tr><tr><th scope='row'>DPDFNet2</th><td>17.65</td><td>2.585</td><td>0.947</td></tr><tr data-rnnoise-score="07"><th scope="row">RNNoise</th><td>8.13</td><td>1.527</td><td>0.923</td></tr></tbody>
+<tbody data-scores="08" hidden><tr><th scope='row'>Noisy input</th><td>2.41</td><td>1.054</td><td>0.810</td></tr><tr><th scope='row'>GTCRN</th><td>10.99</td><td>1.615</td><td>0.854</td></tr><tr><th scope='row'>DPDFNet2</th><td>13.85</td><td>2.160</td><td>0.909</td></tr><tr data-rnnoise-score="08"><th scope="row">RNNoise</th><td>8.52</td><td>1.567</td><td>0.872</td></tr></tbody>
+<tbody data-scores="09" hidden><tr><th scope='row'>Noisy input</th><td>2.34</td><td>1.526</td><td>0.918</td></tr><tr><th scope='row'>GTCRN</th><td>10.56</td><td>2.027</td><td>0.926</td></tr><tr><th scope='row'>DPDFNet2</th><td>14.91</td><td>2.861</td><td>0.962</td></tr><tr data-rnnoise-score="09"><th scope="row">RNNoise</th><td>9.19</td><td>2.205</td><td>0.942</td></tr></tbody>
+<tbody data-scores="10" hidden><tr><th scope='row'>Noisy input</th><td>-0.25</td><td>1.731</td><td>0.862</td></tr><tr><th scope='row'>GTCRN</th><td>19.25</td><td>2.476</td><td>0.937</td></tr><tr><th scope='row'>DPDFNet2</th><td>23.68</td><td>3.180</td><td>0.963</td></tr><tr data-rnnoise-score="10"><th scope="row">RNNoise</th><td>13.47</td><td>2.124</td><td>0.941</td></tr></tbody>
             </table>
           </div>
         </details>
-        <p class="checkpoints">GTCRN uses the trained epoch 171 checkpoint. DPDFNet2 uses the supplied 1.6M-step outputs. All tracks for each clip share the same playback gain.</p>
+        <p class="checkpoints">GTCRN uses the trained epoch 171 checkpoint. DPDFNet2 uses the supplied 1.6M-step outputs. RNNoise uses the locally trained checkpoint. Clip versions are time-aligned for playback.</p>
       </section>
     </div>
     <footer>
