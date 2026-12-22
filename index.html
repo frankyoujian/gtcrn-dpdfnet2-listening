@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Listen to ten noisy speech recordings and compare trained GTCRN with DPDFNet2.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>GTCRN vs. DPDFNet2 listening comparison</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="player.js"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <h1>GTCRN <span>vs.</span> DPDFNet2</h1>
+      <p>Listen to the same ten recordings. Switch between the noisy input and either denoiser without losing your place.</p>
+    </header>
+    <div class="comparison">
+      <section class="recordings" aria-labelledby="recordings-title">
+        <h2 id="recordings-title">Recordings</h2>
+        <ul id="recording-list">
+          <li><button type="button" class="clip" aria-pressed="true" data-clip="01"><span class="clip-title">Car cabin</span><span class="clip-info">Dutch <span aria-hidden="true">·</span> 8 s</span></button></li>
+<li><button type="button" class="clip" aria-pressed="false" data-clip="02"><span class="clip-title">Street traffic</span><span class="clip-info">Arabic <span aria-hidden="true">·</span> 8 s</span></button></li>
+<li><button type="button" class="clip" aria-pressed="false" data-clip="03"><span class="clip-title">Subway</span><span class="clip-info">Arabic <span aria-hidden="true">·</span> 8 s</span></button></li>
+<li><button type="button" class="clip" aria-pressed="false" data-clip="04"><span class="clip-title">Office</span><span class="clip-info">French <span aria-hidden="true">·</span> 8 s</span></button></li>
+<li><button type="button" class="clip" aria-pressed="false" data-clip="05"><span class="clip-title">Restaurant chatter</span><span class="clip-info">Arabic <span aria-hidden="true">·</span> 8 s</span></button></li>
+<li><button type="button" class="clip" aria-pressed="false" data-clip="06"><span class="clip-title">Rain</span><span class="clip-info">Arabic <span aria-hidden="true">·</span> 8 s</span></button></li>
+<li><button type="button" class="clip" aria-pressed="false" data-clip="07"><span class="clip-title">Keyboard typing</span><span class="clip-info">English <span aria-hidden="true">·</span> 5 s</span></button></li>
+<li><button type="button" class="clip" aria-pressed="false" data-clip="08"><span class="clip-title">Vacuum cleaner</span><span class="clip-info">English <span aria-hidden="true">·</span> 5 s</span></button></li>
+<li><button type="button" class="clip" aria-pressed="false" data-clip="09"><span class="clip-title">Wind</span><span class="clip-info">English <span aria-hidden="true">·</span> 5 s</span></button></li>
+<li><button type="button" class="clip" aria-pressed="false" data-clip="10"><span class="clip-title">Dog barking</span><span class="clip-info">English <span aria-hidden="true">·</span> 5 s</span></button></li>
+        </ul>
+      </section>
+      <section class="player" aria-labelledby="clip-name">
+        <div class="clip-header">
+          <div>
+            <h2 id="clip-name">Car cabin</h2>
+            <p id="clip-details">Dutch · 8 s</p>
+          </div>
+          <label class="loop"><input id="repeat" type="checkbox"> Loop clip</label>
+        </div>
+        <div class="versions" aria-label="Audio version" role="group">
+          <button type="button" data-version="before" aria-pressed="true">Noisy input</button>
+          <button type="button" data-version="gtcrn-trained" aria-pressed="false">GTCRN</button>
+          <button type="button" data-version="after" aria-pressed="false">DPDFNet2</button>
+        </div>
+        <audio id="audio" aria-label="Car cabin, Noisy input" src="media/01-before.wav" controls preload="metadata"></audio>
+        <p class="visually-hidden" id="player-status" role="status"></p>
+        <noscript><p>Enable JavaScript to switch between clips and audio versions.</p></noscript>
+        <details>
+          <summary>Clip scores</summary>
+          <p class="score-note">Compared with the aligned clean recording. Higher is better.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Version</th><th scope="col">SI-SDR (dB)</th><th scope="col">PESQ-WB</th><th scope="col">STOI</th></tr></thead>
+              <tbody data-scores="01"><tr><th scope='row'>Noisy input</th><td>4.33</td><td>1.393</td><td>0.884</td></tr><tr><th scope='row'>GTCRN</th><td>8.87</td><td>1.858</td><td>0.894</td></tr><tr><th scope='row'>DPDFNet2</th><td>13.19</td><td>2.402</td><td>0.957</td></tr></tbody>
+<tbody data-scores="02" hidden><tr><th scope='row'>Noisy input</th><td>3.62</td><td>1.053</td><td>0.670</td></tr><tr><th scope='row'>GTCRN</th><td>11.42</td><td>1.422</td><td>0.738</td></tr><tr><th scope='row'>DPDFNet2</th><td>14.17</td><td>1.672</td><td>0.849</td></tr></tbody>
+<tbody data-scores="03" hidden><tr><th scope='row'>Noisy input</th><td>4.19</td><td>1.225</td><td>0.921</td></tr><tr><th scope='row'>GTCRN</th><td>11.10</td><td>1.496</td><td>0.949</td></tr><tr><th scope='row'>DPDFNet2</th><td>14.81</td><td>2.274</td><td>0.974</td></tr></tbody>
+<tbody data-scores="04" hidden><tr><th scope='row'>Noisy input</th><td>9.63</td><td>1.551</td><td>0.949</td></tr><tr><th scope='row'>GTCRN</th><td>14.12</td><td>2.111</td><td>0.954</td></tr><tr><th scope='row'>DPDFNet2</th><td>17.90</td><td>3.172</td><td>0.985</td></tr></tbody>
+<tbody data-scores="05" hidden><tr><th scope='row'>Noisy input</th><td>4.34</td><td>1.097</td><td>0.832</td></tr><tr><th scope='row'>GTCRN</th><td>11.00</td><td>1.368</td><td>0.837</td></tr><tr><th scope='row'>DPDFNet2</th><td>11.49</td><td>1.719</td><td>0.909</td></tr></tbody>
+<tbody data-scores="06" hidden><tr><th scope='row'>Noisy input</th><td>4.30</td><td>1.125</td><td>0.827</td></tr><tr><th scope='row'>GTCRN</th><td>4.51</td><td>1.412</td><td>0.889</td></tr><tr><th scope='row'>DPDFNet2</th><td>13.81</td><td>2.256</td><td>0.934</td></tr></tbody>
+<tbody data-scores="07" hidden><tr><th scope='row'>Noisy input</th><td>0.32</td><td>1.145</td><td>0.901</td></tr><tr><th scope='row'>GTCRN</th><td>13.57</td><td>1.328</td><td>0.858</td></tr><tr><th scope='row'>DPDFNet2</th><td>17.65</td><td>2.585</td><td>0.947</td></tr></tbody>
+<tbody data-scores="08" hidden><tr><th scope='row'>Noisy input</th><td>2.41</td><td>1.054</td><td>0.810</td></tr><tr><th scope='row'>GTCRN</th><td>10.99</td><td>1.615</td><td>0.854</td></tr><tr><th scope='row'>DPDFNet2</th><td>13.85</td><td>2.160</td><td>0.909</td></tr></tbody>
+<tbody data-scores="09" hidden><tr><th scope='row'>Noisy input</th><td>2.34</td><td>1.526</td><td>0.918</td></tr><tr><th scope='row'>GTCRN</th><td>10.56</td><td>2.027</td><td>0.926</td></tr><tr><th scope='row'>DPDFNet2</th><td>14.91</td><td>2.861</td><td>0.962</td></tr></tbody>
+<tbody data-scores="10" hidden><tr><th scope='row'>Noisy input</th><td>-0.25</td><td>1.731</td><td>0.862</td></tr><tr><th scope='row'>GTCRN</th><td>19.25</td><td>2.476</td><td>0.937</td></tr><tr><th scope='row'>DPDFNet2</th><td>23.68</td><td>3.180</td><td>0.963</td></tr></tbody>
+            </table>
+          </div>
+        </details>
+        <p class="checkpoints">GTCRN uses the trained epoch 171 checkpoint. DPDFNet2 uses the supplied 1.6M-step outputs. All tracks for each clip share the same playback gain.</p>
+      </section>
+    </div>
+    <footer>
+      <details>
+        <summary>Sources and audio licenses</summary>
+        <p>The car, street, subway, office, restaurant, and rain excerpts use the <a href="https://huggingface.co/datasets/Ceva-IP/DPDFNet_EvalSet">Ceva DPDFNet evaluation set</a> with its <a href="apache-2.0.txt">Apache 2.0 notice</a>. Credit Daniel Rika, Nino Sapir, and Ido Gus for <a href="https://arxiv.org/html/2512.16420v2#S3.SS2">the DPDFNet2 evaluation</a>. The underlying <a href="https://huggingface.co/datasets/FBK-MT/Speech-MASSIVE-test">Speech-MASSIVE test speech by FBK</a> and its audio adaptations are shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+        <p>The keyboard, vacuum, wind, and dog examples mix <a href="https://datashare.ed.ac.uk/items/6ed35425-bf14-4d2b-93a1-0a4984952757">VoiceBank+DEMAND speech</a> by Cassia Valentini-Botinhao, University of Edinburgh CSTR (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), with noise from <a href="https://github.com/karolpiczak/ESC-50/blob/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/LICENSE">Karol Piczak's ESC-50 collection</a> (<a href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a>). The four individual noise recordings are credited as CC0 in the <a href="clip-sources.txt">clip source notes</a>.</p>
+        <p>Changes include excerpting, resampling, noise mixing where applicable, gain adjustment, and denoising. This page presents the clips for noncommercial comparison.</p>
+      </details>
+    </footer>
+  </main>
+</body>
+</html>

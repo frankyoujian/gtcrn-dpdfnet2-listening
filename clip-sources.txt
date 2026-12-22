@@ -1,0 +1,21 @@
+Audio sources for DPDFNet-2 listening comparisons
+
+Car cabin — https://huggingface.co/datasets/Ceva-IP/DPDFNet_EvalSet/blob/24866d8ae065f0518aef0f5f0c6200f31166af98/Noisy/dutch_car_snr5_rt60none_0_mixture_noisy.wav
+Street traffic — https://huggingface.co/datasets/Ceva-IP/DPDFNet_EvalSet/blob/24866d8ae065f0518aef0f5f0c6200f31166af98/Noisy/arabic_street_snr5_rt60none_0_mixture_noisy.wav
+Subway — https://huggingface.co/datasets/Ceva-IP/DPDFNet_EvalSet/blob/24866d8ae065f0518aef0f5f0c6200f31166af98/Noisy/arabic_subway_snr5_rt60none_0_mixture_noisy.wav
+Office — https://huggingface.co/datasets/Ceva-IP/DPDFNet_EvalSet/blob/24866d8ae065f0518aef0f5f0c6200f31166af98/Noisy/french_office_snr5_rt60none_0_mixture_noisy.wav
+Restaurant chatter — https://huggingface.co/datasets/Ceva-IP/DPDFNet_EvalSet/blob/24866d8ae065f0518aef0f5f0c6200f31166af98/Noisy/arabic_restaurant_snr5_rt60none_0_mixture_noisy.wav
+Rain — https://huggingface.co/datasets/Ceva-IP/DPDFNet_EvalSet/blob/24866d8ae065f0518aef0f5f0c6200f31166af98/Noisy/arabic_rain_snr5_rt60none_0_mixture_noisy.wav
+Keyboard typing — https://github.com/karolpiczak/ESC-50/blob/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-205090-A-32.wav
+- [5-205090-A.ogg]: clip derived from Typing 2.WAV (http://www.freesound.org/people/jadend2/sounds/205090/) by jadend2 [CC0]
+Clean VoiceBank+DEMAND test speech: p232_002; https://doi.org/10.7488/ds/2117
+Vacuum cleaner — https://github.com/karolpiczak/ESC-50/blob/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-182007-A-36.wav
+- [5-182007-A.ogg]: clip derived from Vacuum cleaner Bomann 1600 Watt (http://www.freesound.org/people/ohrpilot/sounds/182007/) by ohrpilot [CC0]
+Clean VoiceBank+DEMAND test speech: p232_007; https://doi.org/10.7488/ds/2117
+Wind — https://github.com/karolpiczak/ESC-50/blob/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-117773-A-16.wav
+- [5-117773-A.ogg]: clip derived from roaring wind.aiff (http://www.freesound.org/people/klangfabrik/sounds/117773/) by klangfabrik [CC0]
+Clean VoiceBank+DEMAND test speech: p232_009; https://doi.org/10.7488/ds/2117
+Dog barking — https://github.com/karolpiczak/ESC-50/blob/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-203128-A-0.wav
+- [5-203128-A.ogg]: clip derived from Toupie1.mp3 (http://www.freesound.org/people/Pierre%20Grandjean/sounds/203128/) by Pierre Grandjean [CC0]
+- [5-203128-B.ogg]: clip derived from Toupie1.mp3 (http://www.freesound.org/people/Pierre%20Grandjean/sounds/203128/) by Pierre Grandjean [CC0]
+Clean VoiceBank+DEMAND test speech: p232_010; https://doi.org/10.7488/ds/2117
